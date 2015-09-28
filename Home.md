@@ -9,7 +9,7 @@ Aplikace A notifikuje aplikaci B (klient).
 Libovolná entita u které chceme zachytávat změnu. 
 
 Source - Zdroj pro notifikaci - atribut nebo metoda.
-Methods - http metoda(** put, post, delete **)
+Methods - http metoda( **put, post, delete** )
 
     use Trinity\NotificationBundle\Annotations as N; 
     /**
