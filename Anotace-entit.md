@@ -13,6 +13,9 @@
       // ...
     }
 
-**Source** - pokud bude u jednoho či více atributů nalezena změna oproti původní hodnotě, bude provedena notifikace.
+**Source:** 
+- pokud bude u jednoho či více atributů nalezena změna oproti původní hodnotě, bude provedena notifikace.
 
-**Methods** - definice HTTP metod, na které se má reagovat. 
+**Methods:** 
+- definice `HTTP metod`, na které se má reagovat (_Například můžeme zrušit notifikování smazání entity_).
+- Takovým příkladem je smazání produktu na `Necktie`, kde je zbytečné aby se notifikovalo, že byly smazány i všechny jeho `billing plany`.   
