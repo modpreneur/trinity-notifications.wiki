@@ -18,4 +18,4 @@
 
 **Methods:** 
 - definice `HTTP metod`, na které se má reagovat (_Například můžeme zrušit notifikování smazání entity_).
-- Takovým příkladem je smazání produktu na `Necktie`, kde je zbytečné aby se notifikovalo, že byly smazány i všechny jeho `billing plany`.   
+- Takovým příkladem je smazání produktu na `Necktie`, kde je zbytečné aby se notifikovalo, že byly smazány i všechny jeho `billing plany` (vazba 1:N).   
