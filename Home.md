@@ -1,6 +1,6 @@
 # Trinity Notifikace [cz]
 
-Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v entitách (vytvoření, změna či smazání). Podstata je taková, že změny, které vzniknou v entitě jsou pomocí event manageru zpracovány a předány do Entity manageru. Ten pak vyhodnotí (anotace entity), zda má změny dále zpracovat či ne. 
+Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v entitách (vytvoření, změna či smazání). Podstata je taková, že změny, které vzniknou v entitě jsou pomocí `event manager`u zpracovány a předány do `Entity manager`u. Ten pak vyhodnotí (anotace entity), zda má změny dále zpracovat či ne. 
 
 
 ## Logika (api driver):
