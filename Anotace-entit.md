@@ -15,6 +15,7 @@
 
 **Source:** 
 - pokud bude u jednoho či více atributů nalezena změna oproti původní hodnotě, bude provedena notifikace.
+- Uživatel si změní jméno, a atribut first či last name je ve zdroji - notifikuje se.
 
 **Methods:** 
 - definice `HTTP metod`, na které se má reagovat (_Například můžeme zrušit notifikování smazání entity_).
