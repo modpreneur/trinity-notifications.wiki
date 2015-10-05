@@ -2,50 +2,24 @@
 
 Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v entitách (vytvoření, změna či smazání). Podstata je taková, že změny, které vzniknou v entitě jsou pomocí event manageru zpracovány a předány do Entity manageru. Ten pak vyhodnotí (anotace entity), zda má změny dále zpracovat či ne. 
 
-###Anotace entity 
-Anotace entity se používají pro definici zdroje (atributy entity) a http metod (post, put, delete). Pokud je vyhodnocena změna entity a souhlasí http metoda dojde ke zpracování entity. 
 
-####Zdroj:
-Jedná se o názvy atributů entity.  
+## Logika (api driver):
+1. V entitě dojde ke změně - změna jména, emailu... atd.
+2. Ověří se, zda entita má definovanou anotaci zdroj. 
+3. Provádí se kontrola, zda je akce či kontroler povolen k notifikaci.
+4. Kontroluje se zda je klient, na kterého se má notifikovat, povolen k notifikaci.
+5. Pro každého klienta, který je přidružen k entitě:
+   - pro každý driver:
+     - entita se převede na json, přilepí se k ní secret key klienta
+     - takto vytvořený json se odešle ke klientovi na další zpracování. 
+6. konec. 
 
-### Drivery
-####Api driver:
-V současné době je pro notifikace 1 driver - API driver, který změny, které nastaly v entitě předává dál (aplikace A notifikuje aplikaci B). 
 
+##Klient
+`IClient` je interface, který musí dědit klient. 
 
+Musí nést tyto metody:
 
-## Základní nastavení:
-
-### Entita:
-Libovolná entita u které chceme zachytávat změnu. 
-
-**Source** - Zdroj pro notifikaci - atribut nebo metoda.
-
-**Methods** - http metoda( **put, post, delete** )
-
-    use Trinity\NotificationBundle\Annotations as N; 
-    /**
-     * User
-     * @N\Source(columns="id, username, email, firstName, lastName, avatar, locked")
-     * @N\Methods(types={"put", "delete"})
-     *
-     */
-     class User {
-
-    }
-
-### Client
-Klient je třída, která je notifikována o změně. Příkladem může být aplikace A, která používá notifikace a chce informovat aplikaci B, že u ní došlo ke změně jména u uživatele. 
-
-        class Client implements IClient{
-        /**
-        * Get notifyUrl.
-        *
-        * @return string
-        */
-        public function getNotifyUrl()
-        {
-            return $this->url.'/'.self::NOTIFY_URI;
-        }
-    }
-
+    - getNotificationUri ();
+    - isNotificationEnabled();
+    - getSecret();
