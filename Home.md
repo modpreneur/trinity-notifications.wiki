@@ -1,9 +1,18 @@
 # Trinity Notifikace [cz]
-### 
-Knihovna pro zachytávání změn v entitách. Změny v entitách se dále odesílají na klienty (weby). 
-Aplikace A notifikuje aplikaci B (klient). 
 
-[UML](https://www.lucidchart.com/documents/view/a4e9c391-0238-449c-9210-23510a74d954)
+Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v entitách (vytvoření, změna či smazání). Podstata je taková, že změny, které vzniknou v entitě jsou pomocí event manageru zpracovány a předány do Entity manageru. Ten pak vyhodnotí (anotace entity), zda má změny dále zpracovat či ne. 
+
+###Anotace entity 
+Anotace entity se používají pro definici zdroje (atributy entity) a http metod (post, put, delete). Pokud je vyhodnocena změna entity a souhlasí http metoda dojde ke zpracování entity. 
+
+####Zdroj:
+Jedná se o názvy atributů entity.  
+
+### Drivery
+####Api driver:
+V současné době je pro notifikace 1 driver - API driver, který změny, které nastaly v entitě předává dál (aplikace A notifikuje aplikaci B). 
+
+
 
 ## Základní nastavení:
 
