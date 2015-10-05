@@ -10,8 +10,8 @@ Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v 
 4. Kontroluje se zda je klient, na kterého se má notifikovat, povolen k notifikaci.
 5. Pro každého klienta, který je přidružen k entitě:
    - pro každý driver:
-     - entita se převede na json, přilepí se k ní secret key klienta
-     - takto vytvořený json se odešle ke klientovi na další zpracování. 
+     - entita se převede na `json`, přilepí se k ní `secret key` klienta
+     - takto vytvořený `json` se odešle ke klientovi na další zpracování. 
 6. konec. 
 
 
