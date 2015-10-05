@@ -3,6 +3,8 @@
 Knihovna pro zachytávání změn v entitách. Změny v entitách se dále odesílají na klienty (weby). 
 Aplikace A notifikuje aplikaci B (klient). 
 
+[UML](https://www.lucidchart.com/documents/view/a4e9c391-0238-449c-9210-23510a74d954)
+
 ## Základní nastavení:
 
 ### Entita:
