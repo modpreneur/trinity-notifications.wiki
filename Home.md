@@ -13,6 +13,9 @@ Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v 
      - Entita je převedena na indexované pole, které je doplněno o `timestamp`. 
      - Pole se převede na json, **připojí se k ní sha256 hash vygenerovaný z posíláných dat + secret key klienta.**
 6. Po doručení klient odpovídá stavem 200[ok] nebo 500[error]. 
+7. Oba stavy vyvolají eventu. Stav 500 vyvolá `Error eventu`, a stav 200 vyvolá `Success eventu`.
+
+Před odesláním na klienta je vyvolána eventa Before a po odeslání After.
 
 ##UML:
 [lucidchart](https://www.lucidchart.com/invitations/accept/431a309e-a16b-4cc8-b2db-f119614a564a)
