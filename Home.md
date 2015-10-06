@@ -2,7 +2,6 @@
 
 Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v entitách (vytvoření, změna či smazání). Podstata je taková, že změny, které vzniknou v entitě jsou pomocí `event manager`u zpracovány a předány do `Entity manager`u. Ten pak vyhodnotí (anotace entity), zda má změny dále zpracovat či ne. 
 
-
 ## Logika (api driver):
 1. V entitě dojde ke změně - změna jména, emailu... atd.
 2. Ověří se, zda entita má definovanou anotaci zdroj. 
@@ -25,3 +24,9 @@ Před odesláním na klienta je vyvolána eventa Before a po odeslání After.
 
 ##UML:
 [lucidchart](https://www.lucidchart.com/documents/view/a4e9c391-0238-449c-9210-23510a74d954)
+
+
+***
+
+### Pro Necktie:
+Jsou notifikační entity například `Product`, `Client`, `BP`, atd. Na klienta se tak posílá například to, že si uživatel změnil jméno atp. 
