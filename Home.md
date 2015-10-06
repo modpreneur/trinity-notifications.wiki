@@ -9,9 +9,9 @@ Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v 
 3. Provádí se kontrola, zda je akce či kontroler povolen k notifikaci.
 4. Kontroluje se zda je klient, na kterého se má notifikovat, povolen k notifikaci.
 5. Pro každého klienta, který je přidružen k entitě:
-   - pro každý driver:
-     - Entita se převede na `json`, přilepí se k ní `secret key` klienta a čas.
-     - Takto vytvořený `json` se odešle ke klientovi na další zpracování. 
+   - pro ApiDriver driver:
+     - Entita je převedena na indexované pole, které je doplněno o `timestamp`. 
+     - Pole se převede na json, připojí se k ní sha256 hash vygenerovaný z posíláných dat + secret key klienta + čas.
 6. konec. 
 
 ##UML:
