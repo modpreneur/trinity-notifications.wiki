@@ -14,15 +14,5 @@ Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v 
      - takto vytvořený `json` se odešle ke klientovi na další zpracování. 
 6. konec. 
 
-
-##Klient
-`IClient` je interface, který musí dědit klient. 
-
-Musí nést tyto metody:
-
-    - getNotificationUri ();
-    - isNotificationEnabled();
-    - getSecret();
-
 ##UML:
 [lucidchart](https://www.lucidchart.com/invitations/accept/431a309e-a16b-4cc8-b2db-f119614a564a)
