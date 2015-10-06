@@ -17,5 +17,11 @@ Trinity Notification je Symfony bundle pro zpracování změn, které vznikly v 
 
 Před odesláním na klienta je vyvolána eventa Before a po odeslání After.
 
+###Eventy:
+* `notification.beforeNotificationSend`
+* `notification.afterNotificationSend`
+* `notification.error`
+* `notification.success`
+
 ##UML:
 [lucidchart](https://www.lucidchart.com/invitations/accept/431a309e-a16b-4cc8-b2db-f119614a564a)
